@@ -23,6 +23,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   Playwright `retries: 1` in CI, Go integration and race tests on main through `scripts/gotest.sh` (gotestsum,
   `GOTEST_RERUN_FAILS=1`), none on pull requests.
 
+### Security
+
+- Go 1.27.5 and `golang.org/x/net` 0.64.0 (with the `golang.org/x` modules it requires): they fix the
+  vulnerabilities of the standard library (`net/http`, `encoding/json`, `mime/multipart`) and of `x/net`
+  (CVE-2026-97044, CVE-2026-97047) that govulncheck and Trivy report on main since 2026-12-11.
+
 ### Fixed
 
 - Tests: the HTTP test clients no longer drop the session cookie on the real date. The servers under test run on a
